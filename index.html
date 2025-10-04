@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>K-Learn Academy</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+     <style>
+    /* Splash screen styles */
+    #splash {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #121212;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 1s ease;
+    }
+    #splash img {
+      width: 120px;
+      animation: zoom 1.5s ease-in-out infinite alternate;
+    }
+    @keyframes zoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.2); }
+    }
+    #splash.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #main { display: none; }
+  </style>
+</head>
+<body>
+  <!-- 🔹 Splash Screen -->
+  <div id="splash">
+    <img src="logo.jpg" alt="K-Learn Logo">
+  </div>
+
+  <!-- 🔹 Main Website -->
+  <div id="main">
+    <header>
+      <div class="nav-container">
+        <div class="nav-logo">
+          <img src="logo.jpg" alt="K-Learn Logo" class="logo-img">
+          <span class="logo-text">K-Learn Academy</span>
+        </div>
+        <!-- nav menu here -->
+          <!-- Hamburger -->
+    <input type="checkbox" id="menu-toggle" />
+    <label for="menu-toggle" class="menu-icon">
+      <i class="fas fa-bars"></i>
+    </label>
+
+    <ul class="nav-menu">
+      <li><a class="nav-link" href="#">Home</a></li>
+      <li><a class="nav-link" href="#">Course</a></li>
+      <li><a class="nav-link" href="#">Instructors</a></li>
+      <li><a class="nav-link" href="#">Contact</a></li>
+    </ul>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container">
+        <h2 class="fade-slide">Learn the New Tech Skills</h2>
+        <p class="fade-slide delay">Join 20,000+ learners and build your tech future today.</p>
+      </div>
+    </section>
+
+    <!-- all your other sections (courses, instructors, footer etc) -->
+  </div>
+
+  <script>
+    window.addEventListener("load", () => {
+      const splash = document.getElementById("splash");
+      const main = document.getElementById("main");
+
+      setTimeout(() => {
+        splash.classList.add("hidden");
+        setTimeout(() => {
+          splash.style.display = "none";
+          main.style.display = "block";
+        }, 1000); // matches transition duration
+      }, 2000); // splash duration
+    });
+  </script>
+
+
+
+
+    
+
+
+    <section class="courses container" id="courses">
+        <h3 style="text-align:center; margin-bottom: 30px;">Our Courses</h3>
+        <div class="course-list">
+            <div class="course-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="fullstack.jpg" alt="Fullstack">
+                        <h4>Fullstack Development</h4>
+                    </div>
+                    <div class="card-back">
+                        <p>HTML, CSS, JS, React, Java, MongoDB</p>
+                    </div>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="cyber.jpg" alt="Cyber Security">
+                        <h4>Cyber Security</h4>
+                    </div>
+                    <div class="card-back">
+                        <p>Ethical Hacking, Kali Linux</p>
+                    </div>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="cloud.jpg" alt="Cloud">
+                        <h4>Cloud Computing</h4>
+                    </div>
+                    <div class="card-back">
+                        <p>AWS, Azure, GCP</p>
+                    </div>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="uiux.jpg" alt="UI/UX">
+                        <h4>UI/UX Design</h4>
+                    </div>
+                    <div class="card-back">
+                        <p>Figma, Adobe XD, Wireframes</p>
+                    </div>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="datasci.jpg" alt="Data Science">
+                        <h4>Data Science</h4>
+                    </div>
+                    <div class="card-back">
+                        <p>Python, ML, Pandas</p>
+                    </div>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="devops.jpg" alt="DevOps">
+                        <h4>DevOps</h4>
+                    </div>
+                    <div class="card-back">
+                        <p>Docker, Jenkins, CI/CD</p>
+                    </div>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="appdev.jpg" alt="Mobile Dev">
+                        <h4>App Development</h4>
+                    </div>
+                    <div class="card-back">
+                        <p>Flutter, React Native</p>
+                    </div>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="aiml.jpg" alt="AI ML">
+                        <h4>AI & ML</h4>
+                    </div>
+                    <div class="card-back">
+                        <p>TensorFlow, NLP, DL</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    
+
+
+    <!-- instructors -->
+
+    <section class="instructors container" id="instructors">
+        <h3 style="text-align:center; margin-bottom: 30px;">Meet Our Instructors</h3>
+        <div class="course-list">
+            <div class="instructor-card">
+                <img src="kush.jpg" alt="" width="80" height="80" />
+                <h4>Kushwanth Reddy</h4>
+                <p>Senior Fullstack Developer</p>
+            </div>
+            <div class="instructor-card">
+                <img src="ajay.jpg" alt="" width="80" height="80" />
+                <h4>Ajay BB</h4>
+                <p>Cyber Security Expert</p>
+            </div>
+            <div class="instructor-card">
+                <img src="malli.jpg" alt="" width="80" height="80" />
+                <h4>Mallikarjun</h4>
+                <p>Business Analyst</p>
+            </div>
+        </div>
+    </section>
+
+    
+<!-- why-choose-us -->
+
+    <section class="why-choose-us container" id="why-choose">
+        <h3>Why Choose k-Learn?</h3>
+        <div class="features">
+            <div class="feature-box">
+                <img src="weast.html.jpg" alt="Expert Mentors" width="100" height="100" />
+                <h4>Expert Mentors</h4>
+                <p>Learn from industry professionals with 5+ years of experience.</p>
+            </div>
+            <div class="feature-box">
+                <img src="career.jpg" alt="Career Support" width="100" height="100" />
+                <h4>Career Support</h4>
+                <p>Placement assistance, resume reviews, and mock interviews.</p>
+            </div>
+            <div class="feature-box">
+                <img src="hands.jpg" alt="Hands-on Learning" width="100" height="100" />
+                <h4>Hands-on Learning</h4>
+                <p>Real-world projects and practical exposure in every course.</p>
+            </div>
+            
+        </div>
+    </section>
+
+
+
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Column 1: Branding & Tagline -->
+            <div class="footer-left">
+                <h2>K-Academy</h2>
+                <p class="tagline">Helping learners through Techfull education.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+
+            <!-- Column 2: Services -->
+            <div class="footer-links">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="#">Web Development</a></li>
+                    <li><a href="#">UI/UX Design</a></li>
+                    <li><a href="#">Online Courses</a></li>
+                    <li><a href="#">Career Support</a></li>
+                </ul>
+            </div>
+
+
+            
+            <!-- Column 3: Newsletter -->
+            <div class="footer-newsletter">
+                <h3>Newsletter</h3>
+                <p>Get latest updates in your inbox</p>
+                <form class="newsletter">
+                    <input type="email" placeholder="Enter your email" required />
+                    <button type="submit">Subscribe</button>
+                </form>
+                <a href="#top" class="back-to-top">↑ Back to Top</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 <span>Kushwanth-Learning Academy</span>. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    
+
+
+    <label for="enroll-toggle" class="overlay"></label>
+    <div class="popup">
+        <h3>Enroll in a Course</h3>
+        <input type="text" placeholder="Your Name" />
+        <input type="email" placeholder="Your Email" />
+        <input type="text" placeholder="Course Name" />
+        <label for="enroll-toggle" class="btn">Submit</label>
+    </div>
+</body>
+
+</html>
